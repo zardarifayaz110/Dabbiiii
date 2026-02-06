@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sadaf 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ffb6c1,#ff4d6d,#ffc0cb);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    perspective:1200px;
+}
+
+/* Gradient background animation */
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating emojis */
+.emoji{
+    position:fixed;
+    font-size:32px;
+    animation:floatUp linear infinite;
+    opacity:.85;
+}
+
+.emoji1{animation-duration:10s;}
+.emoji2{animation-duration:12s;}
+.emoji3{animation-duration:14s;}
+.emoji4{animation-duration:16s;}
+.emoji5{animation-duration:18s;}
+
+@keyframes floatUp{
+    from{transform:translateY(120vh) rotate(0deg);opacity:0;}
+    to{transform:translateY(-30vh) rotate(360deg);opacity:1;}
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    font-size:25px;
+    color:#ff4d6d;
+    animation:heartFloat linear infinite;
+    opacity:0.8;
+}
+
+@keyframes heartFloat{
+    0%{transform:translateY(100vh) scale(0.8) rotate(0deg);}
+    50%{opacity:1;}
+    100%{transform:translateY(-20vh) scale(1.2) rotate(360deg);opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background-color:#ff4d6d;
+    opacity:0.8;
+    border-radius:50%;
+    pointer-events:none;
+    animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Glowing particles behind container */
+.particle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,192,203,0.3);
+    filter:blur(12px);
+    pointer-events:none;
+    animation:particleMove linear infinite;
+}
+
+@keyframes particleMove{
+    0%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(50px,-30px) scale(1.2);}
+    100%{transform:translate(0,0) scale(1);}
+}
+
+/* Floating neon streaks */
+.streak{
+    position:absolute;
+    width:3px;
+    height:50px;
+    background:linear-gradient(180deg,#ff4d6d,rgba(255,105,180,0));
+    opacity:0.4;
+    filter:blur(2px);
+    border-radius:5px;
+    pointer-events:none;
+    animation:streakMove linear infinite;
+}
+
+@keyframes streakMove{
+    0%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-30px) rotate(45deg);}
+    100%{transform:translateY(0) rotate(0deg);}
+}
+
+/* Pages */
+section{
+    position:absolute;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    top:0;
+    left:100%;
+    opacity:0;
+    transform:scale(0.9);
+    transition:all 1s ease;
+}
+
+section.active{
+    left:0;
+    opacity:1;
+    transform:scale(1);
+}
+
+/* Container Card */
+.container{
+    position:relative;
+    max-width:900px;
+    background: linear-gradient(145deg,#ffe0eb,#ffb6c1);
+    padding:80px;
+    border-radius:50px;
+    text-align:center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25),0 0 50px rgba(255,192,203,0.35) inset;
+    transform-style: preserve-3d;
+    animation:containerEnter 1s ease forwards;
+    overflow:hidden;
+}
+
+/* Headings */
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:5rem;
+    color:#d81b60;
+    animation:heartbeat 2.5s infinite;
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.05);}
+    50%{transform:scale(1);}
+    75%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+h2{
+    font-size:3rem;
+    color:#c2185b;
+    animation:textGlow 2.5s infinite alternate;
+}
+
+@keyframes textGlow{
+    from{text-shadow:0 0 10px #ff5fa2,0 0 20px #ff85a2;}
+    to{text-shadow:0 0 25px #ff1e6e,0 0 40px #ff4d6d;}
+}
+
+/* Paragraphs */
+p{
+    margin-top:25px;
+    font-size:1.5rem;
+    line-height:2.5;
+    opacity:0;
+    animation:pFade 1.2s ease forwards;
+}
+
+@keyframes pFade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Button */
+button{
+    margin-top:50px;
+    padding:22px 60px;
+    border:none;
+    border-radius:70px;
+    background:linear-gradient(45deg,#ff4d6d,#ff85a2);
+    color:white;
+    font-size:1.3rem;
+    cursor:pointer;
+    transition:all 0.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.25),0 0 15px rgba(255,192,203,0.4) inset;
+}
+
+button:hover{
+    transform:scale(1.15);
+    box-shadow:0 15px 35px rgba(255,105,180,0.6),0 0 25px rgba(255,192,203,0.6) inset;
+}
+
+/* Music toggle */
+.music{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:white;
+    padding:14px 24px;
+    border-radius:35px;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+}
+
+/* Signature */
+.signature{
+    margin-top:40px;
+    font-size:1.3rem;
+    font-family:'Dancing Script',cursive;
+    color:#d81b60;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b93f8c5a3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎶 Music</div>
+
+<script>
+// Floating emojis
+const emojis=["💖","💗","💘","💕","💞","❤️","🌸","✨","🥰"];
+for(let i=0;i<70;i++){
+    let e=document.createElement("div");
+    e.className="emoji emoji"+((i%5)+1);
+    e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.top=Math.random()*100+"vh";
+    document.body.appendChild(e);
+}
+
+// Floating hearts
+for(let i=0;i<40;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(8+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+
+// Confetti
+function createConfetti(){
+    for(let i=0;i<60;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.backgroundColor=`hsl(${Math.random()*360},100%,70%)`;
+        c.style.width=(5+Math.random()*8)+"px";
+        c.style.height=(5+Math.random()*8)+"px";
+        c.style.animationDuration=(5+Math.random()*5)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>{c.remove();},10000);
+    }
+}
+setInterval(createConfetti,3000);
+
+// Glowing particles behind container
+for(let i=0;i<30;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.width=(30+Math.random()*40)+"px";
+    p.style.height=(30+Math.random()*40)+"px";
+    p.style.left=(50+Math.random()*20-10)+"%";
+    p.style.top=(50+Math.random()*20-10)+"%";
+    p.style.background=`rgba(255,192,203,${0.2+Math.random()*0.2})`;
+    p.style.animationDuration=(6+Math.random()*4)+"s";
+    document.querySelectorAll(".container").forEach(c=>c.appendChild(p));
+}
+
+// Neon streaks
+for(let i=0;i<20;i++){
+    let s=document.createElement("div");
+    s.className="streak";
+    s.style.left=Math.random()*90+"%";
+    s.style.top=Math.random()*90+"%";
+    s.style.height=(30+Math.random()*60)+"px";
+    s.style.animationDuration=(4+Math.random()*3)+"s";
+    document.querySelectorAll(".container").forEach(c=>c.appendChild(s));
+}
+
+// Music toggle
+function toggleMusic(){
+    const m=document.getElementById("bgMusic");
+    m.paused?m.play():m.pause();
+}
+
+// Page navigation with slide + fade + scale
+function go(id){
+    const sections = document.querySelectorAll("section");
+    sections.forEach(s=>{
+        if(s.classList.contains("active")){
+            s.style.left="-100%";
+            s.style.opacity=0;
+            s.style.transform="scale(0.9)";
+            s.classList.remove("active");
+        }
+    });
+    const next=document.getElementById(id);
+    next.classList.add("active");
+    next.style.left="0";
+    next.style.opacity=1;
+    next.style.transform="scale(1)";
+    document.getElementById("bgMusic").play();
+}
+</script>
+
+<!-- PAGES -->
+<section id="p1" class="active">
+<div class="container">
+<h1>Happy Birthday Sadaf 💖</h1>
+<p>Today exists because of you. Your presence makes the world brighter, softer, and warmer. 💕</p>
+<p>Even the smallest things you do ripple out, touching hearts around you. 🌸</p>
+<p>Every smile, every gesture, every laugh you share is a reason to celebrate you today. 💞</p>
+<button onclick="go('p2')">Begin 💫</button>
+</div>
+</section>
+
+<section id="p2">
+<div class="container">
+<h2>Your Presence 🌸</h2>
+<p>There is calm when you are near. People feel lighter around you, and your aura is comforting. 💖</p>
+<p>You don’t need to try to be noticed; your softness is noticed by everyone. 🌺</p>
+<p>The way you care, the way you listen, the way you simply exist—makes life warmer. 💕</p>
+<button onclick="go('p3')">Next 💕</button>
+</div>
+</section>
+
+<section id="p3">
+<div class="container">
+<h2>The Way You Feel Things ✨</h2>
+<p>You feel deeply, love fully, and care beyond measure. Your emotions are powerful and beautiful. 💗</p>
+<p>Even when you doubt yourself, your heart radiates honesty and warmth that cannot be faked. 💞</p>
+<p>You are real, raw, and wonderfully unique, a soul that leaves a mark. 🌸</p>
+<button onclick="go('p4')">Continue ❤️</button>
+</div>
+</section>
+
+<section id="p4">
+<div class="container">
+<h2>My Wishes For You 💐</h2>
+<p>I wish for you days filled with peace and nights full of rest, free of worry. 💖</p>
+<p>I wish for confidence in yourself and joy that grows quietly but endlessly. 💕</p>
+<p>May your life be filled with love, laughter, and reasons to smile every day. 🌸</p>
+<button onclick="go('p5')">Read Letter 💌</button>
+</div>
+</section>
+
+<section id="p5">
+<div class="container">
+<h1>A Letter for Sadaf 💗</h1>
+<p>You are warmth, love, kindness, and laughter in one soul. 💖</p>
+<p>Your presence makes moments lighter, your voice calms hearts, your smile is a gift. 🌸</p>
+<p>This page exists because you deserve to feel celebrated, seen, and deeply appreciated. 💕</p>
+<p>Today and always, remember: you are loved more than words can express. 💞</p>
+<button onclick="go('p6')">Next 💫</button>
+</div>
+</section>
+
+<section id="p6">
+<div class="container">
+<h2>Some True Things 😂</h2>
+<p>Sometimes you say "I'm fine" and everyone knows you aren’t. 😄</p>
+<p>You can be dramatic and cute simultaneously, which is unfair to the rest of us. 💗</p>
+<p>All these little things just make you even more lovable and special. 💖</p>
+<button onclick="go('p7')">Next ❤️</button>
+</div>
+</section>
+
+<section id="p7">
+<div class="container">
+<h1>Final Wishes 💖</h1>
+<p>May your days be soft, your nights peaceful, and your heart full of warmth. 💕</p>
+<p>May you always find reasons to laugh, love, and smile brightly. 🌸</p>
+<p>Happy Birthday, Sadaf! Your existence makes life more beautiful every single day. 💞</p>
+<div class="signature">Your Beloved<br>Fayaz Kuchu Puchu</div>
+<button onclick="go('p1')">Replay 💫</button>
+</div>
+</section>
+
+</body>
+</html>
